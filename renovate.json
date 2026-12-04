@@ -49,10 +49,11 @@
       "enabled": false
     },
     {
-      "description": "A new STK release is a decision, never an automerge: clients and servers of different major versions do not play together, so the players have to update first. Only plain releases (1.5, 1.6), no release candidates. The PR fails the build on the stale STK_SHA256 until update-stk-sha.sh has been run on its branch.",
+      "description": "A new STK release is a decision, never an automerge: clients and servers of different major versions do not play together, so the players have to update first. Only plain releases (1.5, 1.6), no release candidates. The PR fails the build on the stale STK_SHA256 until update-stk-sha.sh has been run on its branch. STK releases about once a year, so the abandonment notice of config:best-practices (no release for a year) is switched off for it.",
       "matchPackageNames": ["supertuxkart/stk-code"],
       "allowedVersions": "/^\\d+\\.\\d+$/",
       "automerge": false,
+      "abandonmentThreshold": null,
       "labels": ["stk-release"]
     }
   ]
