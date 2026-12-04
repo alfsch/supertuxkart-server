@@ -198,15 +198,16 @@ Docker Compose's `depends_on: condition: service_healthy` only orders `docker co
 
 - **Modes:** the bots join and play to the end of a game in all five modes: normal race, time trial, soccer, free-for-all
   and capture the flag. Soccer, ffa and ctf add server-side fill karts (14, 8 and 14 karts in total with 3 bots).
-- **`STK_AI_HANDLING=true` (the default):** according to STK the server removes one bot for every human that joins (not tested
-  here), and **a lobby with only bots waits for a human** instead of racing against itself (tested). That is what you want on a
+- **`STK_AI_HANDLING=true` (the default):** in normal race and time trial the server keeps the number of karts at
+  `STK_BOTS` + 1: the first human removes no bot, each further human removes one (by STK's code; a game that is running keeps its
+  bots, the next one has fewer; not tested with more than one human), and **a lobby with only bots waits for a human** instead of racing against itself (tested). That is what you want on a
   household server. The countdown starts when `STK_MIN_PLAYERS` humans are in the lobby, so the default of 1 lets one human race
   against the bots; with 2 (the default before 1.5.9) one human waits for ever.
 - **Soccer, free-for-all and capture the flag:** with `STK_AI_HANDLING=true` STK keeps the bots out of these modes (only normal
   race and time trial take them), so a game there needs `STK_MIN_PLAYERS` humans. For one human against bots in such a mode use
   `STK_AI_HANDLING=false`.
 - **`STK_AI_HANDLING=false`:** the bots start games on their own: with a 10 s countdown a race began 30 s after they joined, so
-  with the default `STK_START_COUNTER=20` expect about 40 s.
+  with the default `STK_START_COUNTER=20` expect about 40 s. The bots stay when humans join, so every human is an extra kart.
 - **Reaching the server:** STK itself retries four times and then idles, and it keeps idling when its server goes away, so a
   restart policy would never reconnect the bots. For a server on the same host (`127.0.0.1`, `localhost`, `::1`) the
   entrypoint therefore waits up to `STK_BOTS_WAIT` seconds for its UDP socket and exits 1 if it does not show up, and it
@@ -279,8 +280,8 @@ Verified by a human on 2026-11-23: on a Raspberry Pi 5 (arm64) running `1.5.9` (
 with 19 bots, and the race started by itself after the 20 s countdown. (With `1.5.8` and the old default of `STK_MIN_PLAYERS=2` it
 had not started.) The `SERVER_ONLY` binary cannot be a human client, so CI cannot do this.
 
-- Bots leaving as humans join (`STK_AI_HANDLING=true`): a human joined a race with 19 bots and it started, but how many bots
-  raced was not counted. And all 45 tracks (a few were loaded).
+- Bots leaving as a second human joins (`STK_AI_HANDLING=true`): one human raced with 19 bots and it started, but the number of karts
+  was not counted, and a second human has not joined. And all 45 tracks (a few were loaded).
 - A WAN server (it needs an STK account).
 - arm64 at runtime beyond what a human did on a Pi (below): the other checks were run on amd64.
 
