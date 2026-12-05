@@ -4,9 +4,12 @@ Image: `ghcr.io/alfsch/supertuxkart-server@sha256:5c5cbe5c08cb1e6dbbca14731dd010
 
 Releases with this image: `1.5.10`
 
-Scanned 2026-12-04 UTC: **0 critical, 1 high** (fixable vulnerabilities of the Debian packages; the libraries compiled into the STK binary and the game data are not covered).
+Scanned 2026-12-05 UTC: **0 critical, 7 high** (fixable vulnerabilities of the Debian packages; the libraries compiled into the STK binary and the game data are not covered).
 
 | Package | Installed | Fixed in | Severity | CVEs |
 |---|---|---|---|---|
+| `libssl3t64` | `3.5.9-1~deb13u1` | `3.5.10-1~deb13u1` | HIGH | 2: CVE-2026-107494, CVE-2026-124709 |
 | `libzstd1` | `1.5.7+dfsg-1` | `1.5.7+dfsg-1+deb13u1` | HIGH | 1: CVE-2026-124851 |
+| `openssl` | `3.5.9-1~deb13u1` | `3.5.10-1~deb13u1` | HIGH | 2: CVE-2026-107494, CVE-2026-124709 |
+| `openssl-provider-legacy` | `3.5.9-1~deb13u1` | `3.5.10-1~deb13u1` | HIGH | 2: CVE-2026-107494, CVE-2026-124709 |
 
