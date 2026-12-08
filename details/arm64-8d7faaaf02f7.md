@@ -4,7 +4,7 @@ Image: `ghcr.io/alfsch/supertuxkart-server@sha256:8d7faaaf02f732ee285b7f5315a0e4
 
 Releases with this image: `1.5.9`
 
-Scanned 2026-12-07 UTC: **0 critical, 7 high** (fixable vulnerabilities of the Debian packages; the libraries compiled into the STK binary and the game data are not covered).
+Scanned 2026-12-08 UTC: **0 critical, 7 high** (fixable vulnerabilities of the Debian packages; the libraries compiled into the STK binary and the game data are not covered).
 
 | Package | Installed | Fixed in | Severity | CVEs |
 |---|---|---|---|---|
