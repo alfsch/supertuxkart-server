@@ -1,6 +1,6 @@
 # Vulnerability report of the published images
 
-Scanned **2026-12-13** (UTC) by [`scan-releases.yaml`](https://github.com/alfsch/supertuxkart-server/blob/main/.github/workflows/scan-releases.yaml), every day,
+Scanned **2026-12-14** (UTC) by [`scan-releases.yaml`](https://github.com/alfsch/supertuxkart-server/blob/main/.github/workflows/scan-releases.yaml), every day,
 for every release image that is still in the registry. Trivy counts the **fixable HIGH and CRITICAL** vulnerabilities of the **Debian
 packages**. The libraries compiled into the STK binary (bullet, enet, mcpp, ...) and the game data are not covered.
 
@@ -17,6 +17,8 @@ docker image inspect ghcr.io/alfsch/supertuxkart-server:1.5 --format '{{index .R
 
 | Release | Platform | Critical | High | Image digest | Details |
 |---|---|---|---|---|---|
+| 1.5.13 | linux/amd64 | 0 | 3 | `sha256:7d64ed0c425b…` | [details](details/amd64-7d64ed0c425b.md) |
+| 1.5.13 | linux/arm64 | 0 | 3 | `sha256:33a2b305e8ae…` | [details](details/arm64-33a2b305e8ae.md) |
 | 1.5.12 | linux/amd64 | 0 | 3 | `sha256:12553e71390a…` | [details](details/amd64-12553e71390a.md) |
 | 1.5.12 | linux/arm64 | 0 | 3 | `sha256:ffea121dacd7…` | [details](details/arm64-ffea121dacd7.md) |
 | 1.5.11 | linux/amd64 | 0 | 9 | `sha256:cfc97f1c1f2f…` | [details](details/amd64-cfc97f1c1f2f.md) |
