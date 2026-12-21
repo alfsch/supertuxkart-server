@@ -2,7 +2,7 @@
 ARG STK_VERSION=1.5
 
 # --- build ---
-FROM debian:trixie-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747 AS build
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS build
 RUN apt-get update && apt-get install -y --no-install-recommends \
       build-essential cmake pkg-config ca-certificates curl \
       libcurl4-openssl-dev libssl-dev zlib1g-dev libsqlite3-dev \
@@ -47,7 +47,7 @@ RUN mkdir -p /opt/stk/share/doc/supertuxkart \
  && (cd /src/data && find . -iname 'licen[cs]e*' -type f -exec cp --parents {} /opt/stk/share/doc/supertuxkart/ \;)
 
 # --- runtime ---
-FROM debian:trixie-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
 ARG STK_VERSION
 LABEL org.opencontainers.image.title="supertuxkart-server" \
       org.opencontainers.image.description="SuperTuxKart dedicated server (SERVER_ONLY build) with AI bot client" \
